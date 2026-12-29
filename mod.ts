@@ -29,7 +29,6 @@ export function hyperstatic<
   D extends DOMDocument<N, E>,
 >(doc: D, options?: HyperOptions): HyperStatic<N, E>;
 export function hyperstatic<N, E extends N>(
-  // deno-lint-ignore no-explicit-any
   cof: any,
   options?: HyperOptions,
 ): HyperStatic<N, E> {

@@ -16,8 +16,8 @@ export function makeHyper<N, E extends N>(
   cof: HSContext<N, E> | HyperFactory<N, E>,
   options?: HyperOptions,
 ): HyperStatic<N, E> {
-  let factory = cof instanceof HyperFactory ? cof : new HyperFactory(cof, options ?? {});
-  // deno-lint-ignore no-explicit-any
+  let factory =
+    cof instanceof HyperFactory ? cof : new HyperFactory(cof, options ?? {});
   function h(name: string, attrs: any, ...content: HSNode<N>[]) {
     // handle name and initial classes
     let spec = parse(name);
@@ -25,7 +25,11 @@ export function makeHyper<N, E extends N>(
     // are attributes attributes, or are they content?
     if (!attrs) {
       attrs = {};
-    } else if (typeof attrs != "object" || factory.context.isNode(attrs) || Array.isArray(attrs)) {
+    } else if (
+      typeof attrs != "object" ||
+      factory.context.isNode(attrs) ||
+      Array.isArray(attrs)
+    ) {
       content.unshift(attrs);
       attrs = {};
     } else if (spec.id || spec.classes) {
@@ -45,7 +49,6 @@ export function makeHyper<N, E extends N>(
 
     // and now we can create
     // returns an E, which is an N, but the type isn't letting us express that
-    // deno-lint-ignore no-explicit-any
     return factory.createElement(spec.name, attrs, ...content) as any;
   }
 

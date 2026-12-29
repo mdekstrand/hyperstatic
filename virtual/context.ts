@@ -42,12 +42,10 @@ export class VirtualContext implements HSContext<VDNode, VDElement> {
   }
 
   isNode(o: HSNode<VDNode>): o is VDNode {
-    // deno-lint-ignore no-explicit-any
     return isVDElement(o as any) || isDOMNode(o) || typeof o == "string";
   }
 
   isElement(o: HSNode<VDNode>): o is VDElement {
-    // deno-lint-ignore no-explicit-any
     return isVDElement(o as any);
   }
 }
