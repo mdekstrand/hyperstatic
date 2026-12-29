@@ -41,7 +41,7 @@
     "mocha": "^11.7.1",
     "rust-just": "^1.60.0",
     "typedoc": "^0.28.9",
-    "typescript": "^5.8.3"
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "jsdom": ">=27.0.0 || <30"
