@@ -28,6 +28,8 @@ export function makeHyper<N, E extends N>(
     } else if (typeof attrs != "object" || factory.context.isNode(attrs) || Array.isArray(attrs)) {
       content.unshift(attrs);
       attrs = {};
+    } else if (spec.id || spec.classes) {
+      attrs = { ...attrs };
     }
     if (spec.id) {
       attrs.id = spec.id;

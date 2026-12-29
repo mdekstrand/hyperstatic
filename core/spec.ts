@@ -20,8 +20,10 @@ export function parse(spec: string): ElementSpec {
   // do we have an id specifier?
   let hash = spec.indexOf("#");
   if (hash >= 0) {
-    id = spec.slice(hash + 1);
-    spec = spec.slice(0, hash);
+    let dot = spec.indexOf(".", hash + 1);
+    let end = dot < 0 ? spec.length : dot;
+    id = spec.slice(hash + 1, end);
+    spec = spec.slice(0, hash) + spec.slice(end);
   }
 
   // do we have classes?
