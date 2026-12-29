@@ -52,6 +52,25 @@ describe("h", () => {
     assert.equal(elt.getAttribute("href"), "https://example.com");
   });
 
+  it("keeps classes on either side of the ID in order", () => {
+    for (let spec of ["div#main.big.red", "div.big#main.red", "div.big.red#main"]) {
+      let elt = h(spec, null);
+      assert.equal(elt.attributes.id, "main");
+      assert.equal(elt.attributes.class, "big red");
+    }
+  });
+
+  it("does not write IDs or classes back to shared attributes", () => {
+    let attrs = Object.freeze({ id: "original", class: "x" });
+    let first = h("div.a#main", attrs);
+    let second = h("div.b", attrs);
+    assert.equal(first.attributes.id, "main");
+    assert.equal(first.attributes.class, "x a");
+    assert.equal(second.attributes.id, "original");
+    assert.equal(second.attributes.class, "x b");
+    assert.deepStrictEqual(attrs, { id: "original", class: "x" });
+  });
+
   it("creates an element with a text child", () => {
     let elt: any = renderDOM(h("span", "fish"), doc);
     assert.equal(elt.nodeType, Node.ELEMENT_NODE);
